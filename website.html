@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Connect | College Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --primary: #142c55;
+  --secondary: #246bfd;
+  --light: #f4f7fc;
+}
+
+body {
+  background: white;
+  color: #263248;
+}
+
+header {
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px #00000012;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #263248;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--secondary);
+}
+
+button {
+  border: none;
+  background: var(--secondary);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+.menu {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  background: linear-gradient(90deg,
+  rgba(10,28,60,.9), rgba(10,28,60,.35)),
+  url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')
+  center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+  animation: slide 1s ease;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* GENERAL */
+
+section {
+  padding: 75px 8%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  color: var(--primary);
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.heading p {
+  color: #777;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: -45px;
+  position: relative;
+  padding: 0 8%;
+}
+
+.stat {
+  background: white;
+  padding: 25px;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+.stat h2 {
+  color: var(--secondary);
+  font-size: 30px;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.about h2 {
+  font-size: 35px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.about p {
+  line-height: 1.8;
+  color: #666;
+}
+
+/* COURSES */
+
+.courses {
+  background: var(--light);
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.course {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0000000c;
+  transition: .4s;
+}
+
+.course:hover {
+  transform: translateY(-10px);
+}
+
+.course img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.course-content {
+  padding: 22px;
+}
+
+.course h3 {
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.course p {
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ADMISSION */
+
+.admission {
+  text-align: center;
+  background: var(--primary);
+  color: white;
+}
+
+.admission h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.admission p {
+  margin-bottom: 25px;
+  line-height: 1.7;
+}
+
+/* FACILITIES */
+
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.facility {
+  background: var(--light);
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.facility:hover {
+  background: #e5edff;
+  transform: scale(1.04);
+}
+
+.facility h3 {
+  color: var(--primary);
+  margin: 12px 0;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--light);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--secondary);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #101f3b;
+  color: white;
+  text-align: center;
+  padding: 30px;
+  line-height: 2;
+}
+
+/* LOGIN MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000aa;
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.modal-box {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px;
+  border-radius: 12px;
+  position: relative;
+  animation: slide .4s ease;
+}
+
+.modal-box h2 {
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 25px;
+  cursor: pointer;
+  color: #555;
+}
+
+.modal-box button {
+  width: 100%;
+}
+
+/* ANIMATION */
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  nav {
+    gap: 12px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .course-grid,
+  .facility-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+    box-shadow: 0 8px 15px #00000015;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 500px;
+    padding: 50px 6%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .course-grid,
+  .facility-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    padding: 0 5%;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 18px 8px;
+  }
+
+  .heading h2 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Campus<span>Connect.</span></div>
+
+  <div class="menu" onclick="toggleMenu()">☰</div>
+
+  <nav id="navbar">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#courses" onclick="closeMenu()">Courses</a>
+    <a href="#facilities" onclick="closeMenu()">Facilities</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <button onclick="openLogin()">Login</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <h1>Build Your Future With Quality Education</h1>
+    <p>
+      Welcome to Campus Connect. Discover new opportunities,
+      develop your skills and achieve your dreams with us.
+    </p>
+    <button onclick="document.getElementById('courses').scrollIntoView()">
+      Explore Courses →
+    </button>
+  </div>
+</div>
+
+<!-- STATS -->
+
+<div class="stats">
+  <div class="stat">
+    <h2>25+</h2>
+    <p>Courses</p>
+  </div>
+  <div class="stat">
+    <h2>50+</h2>
+    <p>Faculty Members</p>
+  </div>
+  <div class="stat">
+    <h2>2000+</h2>
+    <p>Students</p>
+  </div>
+  <div class="stat">
+    <h2>95%</h2>
+    <p>Success Rate</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=900"
+    alt="College students">
+
+    <div>
+      <h2>About Our College</h2>
+      <p>
+        Campus Connect is a modern educational platform designed
+        to support students in academic and professional growth.
+        We focus on knowledge, innovation, creativity and
+        practical learning.
+      </p>
+      <br>
+      <p>
+        Our mission is to prepare students for a successful
+        future through quality education and skill development.
+      </p>
+      <br>
+      <button onclick="openLogin()">Join Our College</button>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+
+<section class="courses" id="courses">
+  <div class="heading reveal">
+    <h2>Our Popular Courses</h2>
+    <p>Explore courses and discover your interests.</p>
+  </div>
+
+  <div class="course-grid">
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+      alt="Computer science">
+      <div class="course-content">
+        <h3>BCA</h3>
+        <p>Bachelor of Computer Applications.
+        Learn programming and modern technologies.</p>
+      </div>
+    </div>
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800"
+      alt="Business studies">
+      <div class="course-content">
+        <h3>BBA</h3>
+        <p>Bachelor of Business Administration.
+        Develop business and management skills.</p>
+      </div>
+    </div>
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=800"
+      alt="Academic studies">
+      <div class="course-content">
+        <h3>BA</h3>
+        <p>Bachelor of Arts. Explore humanities,
+        communication and social sciences.</p>
+      </div>
+    </div>
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800"
+      alt="Technology">
+      <div class="course-content">
+        <h3>B.Tech</h3>
+        <p>Explore engineering, technology
+        and innovative solutions.</p>
+      </div>
+    </div>
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800"
+      alt="Commerce">
+      <div class="course-content">
+        <h3>B.Com</h3>
+        <p>Learn accounting, finance and
+        business fundamentals.</p>
+      </div>
+    </div>
+
+    <div class="course reveal">
+      <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800"
+      alt="Computer">
+      <div class="course-content">
+        <h3>MCA</h3>
+        <p>Advance your knowledge in
+        computer applications and IT.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ADMISSION -->
+
+<section class="admission">
+  <h2>Admissions Are Open!</h2>
+  <p>Take the first step towards your bright future.<br>
+  Join our learning community today.</p>
+  <button onclick="openLogin()">Apply Now →</button>
+</section>
+
+<!-- FACILITIES -->
+
+<section id="facilities">
+  <div class="heading reveal">
+    <h2>Our Facilities</h2>
+    <p>Everything students need to learn and grow.</p>
+  </div>
+
+  <div class="facility-grid">
+    <div class="facility reveal">
+      <h1>📚</h1>
+      <h3>Library</h3>
+      <p>A peaceful place for reading and learning.</p>
+    </div>
+
+    <div class="facility reveal">
+      <h1>💻</h1>
+      <h3>Computer Lab</h3>
+      <p>Modern computer learning facilities.</p>
+    </div>
+
+    <div class="facility reveal">
+      <h1>🏫</h1>
+      <h3>Smart Classrooms</h3>
+      <p>Interactive and comfortable classrooms.</p>
+    </div>
+
+    <div class="facility reveal">
+      <h1>⚽</h1>
+      <h3>Sports</h3>
+      <p>Opportunities for sports and fitness.</p>
+    </div>
+
+    <div class="facility reveal">
+      <h1>🚌</h1>
+      <h3>Transport</h3>
+      <p>Convenient student transportation.</p>
+    </div>
+
+    <div class="facility reveal">
+      <h1>🌐</h1>
+      <h3>Wi-Fi Campus</h3>
+      <p>Internet access for digital learning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="heading">
+    <h2>Contact Us</h2>
+    <p>Have a question? Send us a message.</p>
+  </div>
+
+  <form class="contact-form" id="contactForm">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="text" placeholder="Subject" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <h2>Campus Connect.</h2>
+  <p>Learn Today, Lead Tomorrow.</p>
+  <p>© 2026 Campus Connect. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN POPUP -->
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeLogin()">×</span>
+
+    <h2 id="modalTitle">Student Login</h2>
+
+    <form id="loginForm">
+      <input type="email" placeholder="Email Address" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;">
+      New student?
+      <a href="#" onclick="showSignup(event)">Sign Up</a>
+    </p>
+  </div>
+</div>
+
+<script>
+
+// MOBILE MENU
+
+function toggleMenu() {
+  document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navbar").classList.remove("active");
+}
+
+// LOGIN POPUP
+
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function showSignup(event) {
+  event.preventDefault();
+  document.getElementById("modalTitle").innerText =
+  "Student Registration";
+
+  document.querySelector("#loginForm button").innerText =
+  "Create Account";
+}
+
+// DEMO LOGIN
+
+document.getElementById("loginForm").addEventListener("submit",
+function(e) {
+  e.preventDefault();
+
+  alert("Demo form submitted! Connect a backend for real login.");
+  closeLogin();
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit",
+function(e) {
+  e.preventDefault();
+
+  alert("Thank you! Your message has been submitted in this demo.");
+  this.reset();
+});
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// CLOSE POPUP ON BACKGROUND CLICK
+
+window.addEventListener("click", function(e) {
+  const modal = document.getElementById("loginModal");
+
+  if(e.target === modal) {
+    closeLogin();
+  }
+});
+
+</script>
+
+</body>
+</html>
